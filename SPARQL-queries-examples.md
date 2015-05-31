@@ -1,9 +1,9 @@
 Here there are some examples of SPARQL queries to be done on (our endpoint)[http://public-contracts.nexacenter.org/sparql]: 
 
-# query per visualizzazioni 
-## visualizzazione Azienda (data la p.iva, le query contano l'azienda solo come singolo!!)
 
-* Importi aggiudicati suddivisi per PA (LABEL SOLVED!)
+## Company information (given vat id)
+Substitute in the code "04145300010" with the desired vatId
+* Total awarded amount for each public administration 
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -25,7 +25,7 @@ WHERE {
 }
 ```
 
-* Importi  aggiudicati totali (da singolo)
+* Sum of awarded amount of all tenders 
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -44,7 +44,7 @@ WHERE {
 } ORDER BY ?contract
 }
 ```
-* Importi  liquidati totali (da singolo) 
+* Sum of all paid amounts 
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -65,7 +65,7 @@ WHERE {
 
 ```
 
-* numero di contratti vinti divisi per PA (LABEL ok)
+* Total number of won contracts divided for Public Administration
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -90,11 +90,9 @@ WHERE
 ```
 
 
-## visualizzazione PA  (data la p.iva/CF della PA)
+## information about a Public Administration (given administration vat Id)
 * Totale Importi liquidati da una PA
 ```
-<!--- query annidata con distinct sennò conta tutto due volte ---!>
-
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -112,9 +110,8 @@ WHERE {
 
 ```
 
-* Totale Importi aggiudicati da una PA
+* Sum of all awarded tenders called by the Administration
 ```
-<!--- query annidata con distinct sennò conta tutto due volte ---!>
 #! 
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
@@ -132,7 +129,7 @@ WHERE {
 }
 
 ```
-* Importi aggiudicati divisi per tipo di procedura (LABEL SOLVED)
+* Sum of paid amounts by the PA, divided for procedure type
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -154,7 +151,7 @@ WHERE {
 }
 ```
 
-* Importi  liquidati divisi per tipo di procedura (LABEL SOLVED)
+* Total paid amounts divided for procedute type
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -177,7 +174,7 @@ WHERE {
 }
 ```
 
-* Importi concordati sommati su azienda data una PA
+* Sum of awarded amounts grpuped by awarded company 
 ```
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
@@ -204,8 +201,8 @@ WHERE {
 ```
 
 
-#altre query 
-* somma importi liquidati (data un'azienda) divisi per PA 
+#other queries
+* Sum of paid amounts to a company (grouped by PA)
 ```
 #!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
@@ -228,23 +225,3 @@ WHERE {
 } 
 ```
 
-#prova query annidata per label 
-```
-#!
-SELECT ?importoSommeVersate ?PA ?label
-WHERE {
- {
- SELECT ?PA (SUM(?amount) as ?importoSommeVersate) {
- ?bEntity gr:vatID "04145300010".
- ?tender pc:bidder ?bEntity.
- ?contract pc:awardedTender ?tender.
- ?contract payment:payment ?payment.
- ?payment payment:netAmount ?amount.
- ?contract pc:contractingAutority ?PA. 
-}GROUP BY ?PA }
- 
- ?PA rdfs:label ?label
-
-
-}
-```
