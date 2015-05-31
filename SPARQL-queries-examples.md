@@ -1,4 +1,4 @@
-Here there are some examples of SPARQL queries to be done on (our endpoint)[http://public-contracts.nexacenter.org/sparql]: 
+Here there are some examples of SPARQL queries to be done on [our SPARQL endpoint ](http://public-contracts.nexacenter.org/sparql): 
 
 
 ## Company information (given vat id)
