@@ -1,1 +1,1 @@
-Welcome to the public-contracts wiki!
+#[Example of SPARQL queries](https://github.com/nexacenter/public-contracts/wiki/SPARQL-queries-examples)
