@@ -1,4 +1,4 @@
-Here there are some examples of SPARQL queries to be done on [our SPARQL endpoint ](http://public-contracts.nexacenter.org/sparql). Plese simply copy paste the code into our endpoint, then click "run query".  
+Here there are some examples of SPARQL queries to be done on [our SPARQL endpoint ](http://public-contracts.nexacenter.org/sparql). Please simply copy paste the code into our endpoint, then click "run query".  
 
 
 ## Company information (given vat id)
