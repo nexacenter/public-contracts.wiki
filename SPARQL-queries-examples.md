@@ -204,7 +204,6 @@ WHERE {
 #other queries
 * Sum of paid amounts to a company (grouped by PA)
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -224,4 +223,23 @@ WHERE {
  ?PA rdfs:label ?label
 } 
 ```
-
+ *Example of federate query on spcdata endpoint 
+```
+PREFIX spc: <http://spcdata.digitpa.gov.it/>
+SELECT DISTINCT ?pa ?uriSpc ?pec ?label
+WHERE
+{
+  
+ 
+ ?pa owl:sameAs ?uriSpc.
+?pa <http://purl.org/goodrelations/v1#vatID> ?vatId.
+?pa rdfs:label ?label.
+ SERVICE <http://spcdata.digitpa.gov.it:8899/sparql> { 
+  OPTIONAL {
+?uriSpc spc:PEC ?pec.
+} 
+        }
+    
+}
+LIMIT 100
+```
