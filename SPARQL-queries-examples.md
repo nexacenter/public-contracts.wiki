@@ -5,7 +5,6 @@ Here there are some examples of SPARQL queries to be done on [our SPARQL endpoin
 Substitute in the code "04145300010" with the desired vatId
 * Total awarded amount for each public administration 
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -27,7 +26,6 @@ WHERE {
 
 * Sum of awarded amount of all tenders 
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -46,7 +44,6 @@ WHERE {
 ```
 * Sum of all paid amounts 
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -67,7 +64,6 @@ WHERE {
 
 * Total number of won contracts divided for Public Administration
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -112,7 +108,6 @@ WHERE {
 
 * Sum of all awarded tenders called by the Administration
 ```
-#! 
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -131,7 +126,6 @@ WHERE {
 ```
 * Sum of paid amounts by the PA, divided for procedure type
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -153,7 +147,6 @@ WHERE {
 
 * Total paid amounts divided for procedute type
 ```
-#!
 PREFIX gr:<http://purl.org/goodrelations/v1#>
 PREFIX pc: <http://purl.org/procurement/public-contracts#>
 PREFIX payment: <http://reference.data.gov.uk/def/payment#>
@@ -242,4 +235,29 @@ WHERE
     
 }
 LIMIT 100
+```
+* feredate query: sum of awarded amounts and pec from SPCdata
+```
+PREFIX gr:<http://purl.org/goodrelations/v1#>
+PREFIX pc: <http://purl.org/procurement/public-contracts#>
+PREFIX payment: <http://reference.data.gov.uk/def/payment#>
+PREFIX spc: <http://spcdata.digitpa.gov.it/>
+
+SELECT ?label SUM(?amount) as ?paidAmounts ?officialEmail
+WHERE {
+SELECT DISTINCT *
+WHERE {
+
+
+ ?contractingAutority <http://purl.org/goodrelations/v1#vatID> "00518460019".
+ ?contractingAutority rdfs:label ?label.
+ ?contractingAutority owl:sameAs ?uriSpc.
+  SERVICE <http://spcdata.digitpa.gov.it:8899/sparql> { 
+  OPTIONAL { ?uriSpc spc:PEC ?officialEmail.} 
+  }
+ ?contract pc:contractingAutority  ?contractingAutority.
+ ?contract payment:payment ?payment.
+ ?payment payment:netAmount ?amount.
+} ORDER BY ?contract
+} 
 ```
